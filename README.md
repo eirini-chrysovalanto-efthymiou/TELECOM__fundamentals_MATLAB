@@ -4,6 +4,8 @@ My university learning portfolio for numerical programming and telecommunication
 
 ## Start with the signal example
 
+For a complete SQL practice unit, see **[SQL Fundamentals & Retail Analytics](sql-learning-path/README.md)**: ten chapters, a shared relational database, 50 executable statements, Greek guides and checked results for joins, subqueries, CTEs, windows and transactions.
+
 For a structured Python learning unit, see **[Python Fundamentals & Data Analysis](python-learning-path/README.md)**: ten chapters with runnable examples, Greek study notes, NumPy/Pandas exercises, visualisation and a complete synthetic retail-data case study.
 
 For a complete Python and SQL project, see **[SignalScope — Wi-Fi quality explorer](projects/signalscope/README.md)**. It turns a synthetic measurement CSV into a SQLite database and an interactive offline dashboard, with tests and an attributed open-source helper.

@@ -37,6 +37,30 @@ disp(matrices.solution);
 
 The example covers concatenation, nested loops, a linear-system solution and interval counts. `count_intervals([0 0.25 0.5 0.75 1])` returns `[1 2 2]`, in the order `(0.75,1]`, `(0.25,0.75]`, `[0,0.25]`.
 
+## More introductory lab topics
+
+New practice examples cover complex arithmetic, frequency and wavelength conversions, and a basic power budget. They revisit introductory lab topics; the values below are worked examples, not measurements.
+
+```matlab
+addpath('examples');
+practice = lab1_topics_demo();
+z = complex_number_basics(4 + 6i, 2 - 5i);
+wavelength_m = frequency_to_wavelength([100e6 300e6]); % [3 1] metres
+frequency_hz = wavelength_to_frequency(10 / 100);     % 10 cm -> 3 GHz
+budget = link_budget(1, 0, 0, 0, 30, 0);              % 0 dBm = 1 mW
+```
+
+| File | What it covers |
+| --- | --- |
+| [complex_number_basics.m](examples/complex_number_basics.m) | Addition, subtraction, multiplication, division, conjugate, magnitude and phase |
+| [frequency_to_wavelength.m](examples/frequency_to_wavelength.m) | `lambda = c / f`, with frequency in Hz and wavelength in metres |
+| [wavelength_to_frequency.m](examples/wavelength_to_frequency.m) | The inverse conversion; supports scalar or vector inputs |
+| [link_budget.m](examples/link_budget.m) | Watts to dBm, antenna gains, cable/path losses, received power in dBm and mW |
+| [lab1_topics_demo.m](examples/lab1_topics_demo.m) | One entry point with labelled results and a frequency table |
+| [Greek study notes](docs/lab1-notes-el.md) | Formulas, units and a short explanation of each example |
+
+The conversions use the lab approximation `c = 3e8 m/s` for propagation in vacuum. For the power budget, arguments are transmit power in watts, transmit and receive gains in dB, then transmit, path and receive losses in dB. Losses are entered as positive numbers and subtracted. A phase of zero amplitude is reported as `NaN` because it is undefined.
+
 ## Repository guide
 
 | File | Role |
@@ -44,7 +68,8 @@ The example covers concatenation, nested loops, a linear-system solution and int
 | [examples/telecom_demo.m](examples/telecom_demo.m) | Reproducible signal and noise demonstration, with optional figures |
 | [examples/matrix_basics.m](examples/matrix_basics.m) | Runnable selection of matrix and loop exercises |
 | [examples/count_intervals.m](examples/count_intervals.m) | Element-wise interval classification, including boundary checks |
-| [tests/run_tests.m](tests/run_tests.m) | Numerical checks for signals, matrix operations and interval boundaries |
+| [tests/run_tests.m](tests/run_tests.m) | Entry point for all numerical checks |
+| [tests/test_lab1_topics.m](tests/test_lab1_topics.m) | Known-value, unit-conversion and invalid-input checks for the new examples |
 | [telecom_lab_matrices.m](telecom_lab_matrices.m) | Original signal exercises |
 | [matrices_code.m](matrices_code.m) | Original matrix study notes and examples |
 | [consolidation_of_matrices_theory.m](consolidation_of_matrices_theory.m) | Original consolidation exercises and solutions |

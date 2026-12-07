@@ -36,3 +36,4 @@ for k = 1:numel(invalid)
     assert(rejected);
 end
 disp('Telecommunications and matrix checks passed.');
+run(fullfile(root, 'tests', 'test_lab1_topics.m'));

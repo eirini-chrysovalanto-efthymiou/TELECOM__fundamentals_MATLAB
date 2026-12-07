@@ -8,6 +8,8 @@ This is a new educational capstone-style project. The included dataset has **72 
 
 ## Dashboard
 
+**Code credit:** `table_exists` is adapted from [Simon Willison’s `csvs-to-sqlite`](https://github.com/simonw/csvs-to-sqlite/blob/33b79ed80a688ceae4486ebdcca28ae689f54c03/csvs_to_sqlite/utils.py) under Apache 2.0. [Source, changes, and license details](THIRD_PARTY.md).
+
 ![SignalScope demo dashboard for the synthetic dataset](https://raw.githubusercontent.com/eirini-chrysovalanto-efthymiou/eirini-chrysovalanto-efthymiou/42eeb13863375d2cab0e55623f4899f3d2a2b996/assets/signalscope-dashboard.webp)
 
 [Dashboard file](preview.html) · [CSV validation and storage](signalscope/storage.py) · [SQL analysis](signalscope/analysis.sql) · [Tests](tests/test_pipeline.py)

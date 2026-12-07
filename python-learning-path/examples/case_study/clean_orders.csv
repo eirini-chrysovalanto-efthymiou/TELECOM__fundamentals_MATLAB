@@ -1,0 +1,11 @@
+order_id,date,store_id,product,category,quantity,unit_price,revenue,size_label
+1001,2026-01-03,S1,Notebook,Stationery,2,3.5,7.0,regular
+1002,2026-01-05,S1,Pen,Stationery,5,1.2,6.0,bulk
+1003,2026-01-06,S2,Mug,Home,1,8.0,8.0,regular
+1004,2026-02-02,S1,Notebook,Stationery,3,3.5,10.5,regular
+1005,2026-02-05,S2,Bottle,Home,2,12.0,24.0,regular
+1006,2026-02-08,S2,Pen,Stationery,10,1.2,12.0,bulk
+1007,2026-03-02,S1,Mug,Home,2,8.0,16.0,regular
+1008,2026-03-05,S2,Notebook,Stationery,4,3.5,14.0,regular
+1009,2026-03-08,S1,Bottle,Home,1,12.0,12.0,regular
+1010,2026-03-10,S2,Pen,Stationery,4,1.2,4.8,regular

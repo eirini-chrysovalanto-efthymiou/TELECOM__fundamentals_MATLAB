@@ -4,6 +4,8 @@ My university learning portfolio for numerical programming and telecommunication
 
 ## Start with the signal example
 
+For a structured Python learning unit, see **[Python Fundamentals & Data Analysis](python-learning-path/README.md)**: ten chapters with runnable examples, Greek study notes, NumPy/Pandas exercises, visualisation and a complete synthetic retail-data case study.
+
 For a complete Python and SQL project, see **[SignalScope — Wi-Fi quality explorer](projects/signalscope/README.md)**. It turns a synthetic measurement CSV into a SQLite database and an interactive offline dashboard, with tests and an attributed open-source helper.
 
 From the repository folder in GNU Octave:

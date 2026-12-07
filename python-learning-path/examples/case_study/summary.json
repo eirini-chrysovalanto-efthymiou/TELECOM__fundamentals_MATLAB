@@ -1,0 +1,14 @@
+{
+  "dataset": "Educational retail dataset; see input files for provenance",
+  "audit": {
+    "raw_rows": 14,
+    "duplicate_rows": 1,
+    "invalid_rows": 3,
+    "clean_rows": 10
+  },
+  "total_revenue_eur": 114.3,
+  "mean_order_revenue_eur": 11.43,
+  "median_order_revenue_eur": 11.25,
+  "total_units": 34,
+  "top_store": "City shop"
+}

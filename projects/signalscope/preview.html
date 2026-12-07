@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignalScope · Wi-Fi quality explorer</title>
+<style>
+:root{color-scheme:dark;--bg:#0d111a;--panel:#171d29;--line:#2b3447;--text:#f1f5fc;--muted:#a1aec4;--accent:#b5ed83;--blue:#8ebeff;--warn:#ffca81}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:40px 28px 60px}header,.toolbar,.heading{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:750;font-size:21px;letter-spacing:-.7px}.brand span{color:var(--accent)}.tag{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}.hero{padding:60px 0 24px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(35px,6vw,65px);line-height:1.08;letter-spacing:-2.5px;margin:17px 0}h1 span{color:var(--blue)}.intro{max-width:620px;color:var(--muted);font-size:17px}.toolbar{margin:30px 0 22px;flex-wrap:wrap}select,button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 15px;color:var(--text);font:inherit}select:focus,button:focus{outline:2px solid var(--accent);outline-offset:3px}label{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px}.card{padding:22px}.card .value{font-size:32px;letter-spacing:-1px;margin:8px 0}.card small{color:var(--muted)}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:20px 0}.panel{padding:26px}h2{font-size:19px;letter-spacing:-.4px;margin:0 0 4px}p.caption{font-size:13px;color:var(--muted);margin:0 0 25px}.bar-row{margin:20px 0}.bar-label{display:flex;justify-content:space-between;font-size:13px;gap:16px;margin-bottom:8px}.track{height:9px;border-radius:20px;background:#283246;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--blue)}.fill.alert{background:var(--warn)}.note{padding:18px 22px;border:1px solid #3b4a39;background:#18251d;border-radius:14px;color:#cfe4c3;margin:20px 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:15px 12px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--muted)}.pill{color:var(--accent);background:#253727;border-radius:6px;padding:4px 8px;font-size:11px}.pill.warn{color:var(--warn);background:#3e3024}footer{margin-top:24px;color:var(--muted);font-size:12px}details{margin-top:22px;color:var(--muted)}summary{cursor:pointer;color:var(--text)}.empty{color:var(--muted);padding:20px 0}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.hero{padding-top:38px}main{padding:25px 18px}.tag{display:none}.panel{padding:20px}}@media(max-width:420px){.stats{grid-template-columns:1fr}h1{letter-spacing:-1px}}
+@media print{body{background:white;color:black}.card,.panel{background:white;border-color:#aaa}.toolbar{display:none}.grid{display:block}.panel{margin:15px 0;break-inside:avoid}*{color:black!important}.track{background:#ddd}.fill{background:#555}.note{background:#eee}.table-wrap{overflow:visible}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">Signal<span>Scope</span> <span aria-hidden="true">↗</span></div><div class="tag">Python / SQLite / Data exploration</div></header>
+<section class="hero"><div class="eyebrow">A closer look at connection quality</div><h1>Small measurements.<br><span>A clearer signal.</span></h1><p class="intro">Compare Wi-Fi performance across spaces and frequency bands. Follow the data from individual samples to a readable SQL summary.</p></section>
+<div class="toolbar"><label>Frequency band <select id="band"><option value="all">All bands</option><option value="2.4">2.4 GHz</option><option value="5">5 GHz</option><option value="6">6 GHz</option></select></label><button id="print" type="button">Print / Save PDF</button></div>
+<section class="stats" aria-label="Summary" aria-live="polite">
+<article class="card"><small>Measurements</small><div class="value" id="samples">—</div><small id="spaces">—</small></article>
+<article class="card"><small>Average download</small><div class="value" id="download">—</div><small>Mbps · weighted by sample count</small></article>
+<article class="card"><small>Average latency</small><div class="value" id="latency">—</div><small>ms · lower is better</small></article>
+<article class="card"><small>Flagged samples</small><div class="value" id="flagged">—</div><small>Illustrative threshold rule</small></article>
+</section>
+<div class="grid"><section class="panel"><h2>Download by space</h2><p class="caption">Average Mbps · bars relative to the fastest visible group</p><div id="speed-chart"></div></section><section class="panel"><h2>Where to take a closer look</h2><p class="caption">Flagged share of measurements · fixed 0–100% scale</p><div id="alert-chart"></div></section></div>
+<p class="note" id="insight" role="status"></p>
+<section class="panel"><h2>The numbers behind the picture</h2><p class="caption" id="date-range"></p><div class="table-wrap"><table><caption class="tag">Per-space and per-band summary</caption><thead><tr><th scope="col">Space / band</th><th scope="col">Samples</th><th scope="col">RSSI (dBm)</th><th scope="col">Latency (ms)</th><th scope="col">Download (Mbps)</th><th scope="col">Loss (%)</th><th scope="col">Flagged</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<details><summary>How to read this report</summary><p>A sample is flagged if RSSI is below −75 dBm, latency is above 80 ms, or packet loss is above 2%. Multiple failures in one sample count once. These are demonstration thresholds, not a network certification.</p><p>RSSI is averaged arithmetically in dBm as a descriptive reading; it is not average physical power. Overall averages are weighted by sample count. Small, uneven samples and synthetic data cannot establish that one band causes better performance.</p><p>The filter changes the visible groups in this exported snapshot. It does not collect new measurements or update from the database.</p></details>
+<footer><strong id="dataset"></strong><br>Offline report · no external libraries or network requests · generated from validated CSV and SQLite queries.</footer>
+<noscript><p>This dashboard needs JavaScript to display its embedded results. The source database can also be inspected with the SQL query in analysis.sql.</p></noscript>
+</main>
+<script id="report-data" type="application/json">{"groups": [{"location": "Library", "band_ghz": 5.0, "samples": 12, "avg_signal_dbm": -53.28333333333333, "avg_latency_ms": 16.883333333333333, "avg_download_mbps": 243.625, "avg_loss_pct": 0.49333333333333335, "flagged_samples": 0, "flagged_pct": 0.0, "first_sample": "2026-12-01T09:00:00+00:00", "last_sample": "2026-12-01T09:11:00+00:00"}, {"location": "Library", "band_ghz": 2.4, "samples": 12, "avg_signal_dbm": -53.31666666666666, "avg_latency_ms": 16.058333333333334, "avg_download_mbps": 168.40833333333333, "avg_loss_pct": 0.3383333333333333, "flagged_samples": 0, "flagged_pct": 0.0, "first_sample": "2026-12-01T09:00:00+00:00", "last_sample": "2026-12-01T09:11:00+00:00"}, {"location": "Study room", "band_ghz": 5.0, "samples": 12, "avg_signal_dbm": -67.30833333333332, "avg_latency_ms": 33.275, "avg_download_mbps": 147.42499999999998, "avg_loss_pct": 0.4383333333333333, "flagged_samples": 0, "flagged_pct": 0.0, "first_sample": "2026-12-01T09:00:00+00:00", "last_sample": "2026-12-01T09:11:00+00:00"}, {"location": "Study room", "band_ghz": 2.4, "samples": 12, "avg_signal_dbm": -66.33333333333333, "avg_latency_ms": 38.233333333333334, "avg_download_mbps": 96.60833333333333, "avg_loss_pct": 0.51, "flagged_samples": 0, "flagged_pct": 0.0, "first_sample": "2026-12-01T09:00:00+00:00", "last_sample": "2026-12-01T09:11:00+00:00"}, {"location": "Lecture hall", "band_ghz": 5.0, "samples": 12, "avg_signal_dbm": -79.19166666666666, "avg_latency_ms": 86.925, "avg_download_mbps": 49.94166666666666, "avg_loss_pct": 3.1775, "flagged_samples": 12, "flagged_pct": 100.0, "first_sample": "2026-12-01T09:00:00+00:00", "last_sample": "2026-12-01T09:11:00+00:00"}, {"location": "Lecture hall", "band_ghz": 2.4, "samples": 12, "avg_signal_dbm": -78.71666666666667, "avg_latency_ms": 88.56666666666666, "avg_download_mbps": 33.291666666666664, "avg_loss_pct": 3.1750000000000003, "flagged_samples": 12, "flagged_pct": 100.0, "first_sample": "2026-12-01T09:00:00+00:00", "last_sample": "2026-12-01T09:11:00+00:00"}], "label": "Synthetic demonstration data"}</script>
+<script>
+'use strict';
+const report = JSON.parse(document.getElementById('report-data').textContent);
+const element = id => document.getElementById(id);
+const format = (number, digits = 1) => number.toLocaleString('en-GB', {maximumFractionDigits: digits, minimumFractionDigits: digits});
+const label = group => `${group.location} · ${group.band_ghz} GHz`;
+function bar(container, name, value, width, alert) {
+  const row = document.createElement('div'); row.className = 'bar-row';
+  const heading = document.createElement('div'); heading.className = 'bar-label';
+  const text = document.createElement('span'); text.textContent = name;
+  const number = document.createElement('strong'); number.textContent = value;
+  heading.append(text, number);
+  const track = document.createElement('div'); track.className = 'track';
+  const fill = document.createElement('div'); fill.className = alert ? 'fill alert' : 'fill';
+  fill.style.width = `${Math.max(0, Math.min(100, width))}%`;
+  track.append(fill); row.append(heading, track); container.append(row);
+}
+function render() {
+  const selected = element('band').value;
+  const groups = report.groups.filter(g => selected === 'all' || Number(selected) === g.band_ghz);
+  const count = groups.reduce((sum, g) => sum + g.samples, 0);
+  const weighted = key => count ? groups.reduce((sum, g) => sum + g[key] * g.samples, 0) / count : 0;
+  const flagged = groups.reduce((sum, g) => sum + g.flagged_samples, 0);
+  element('samples').textContent = format(count, 0);
+  element('spaces').textContent = `${new Set(groups.map(g => g.location)).size} spaces in view`;
+  element('download').textContent = count ? format(weighted('avg_download_mbps')) : '—';
+  element('latency').textContent = count ? format(weighted('avg_latency_ms')) : '—';
+  element('flagged').textContent = count ? `${format(100 * flagged / count)}%` : '—';
+  ['speed-chart', 'alert-chart', 'results'].forEach(id => element(id).replaceChildren());
+  const fastest = Math.max(0, ...groups.map(g => g.avg_download_mbps));
+  groups.forEach(g => {
+    bar(element('speed-chart'), label(g), `${format(g.avg_download_mbps)} Mbps`, fastest ? 100 * g.avg_download_mbps / fastest : 0, false);
+    bar(element('alert-chart'), label(g), `${format(g.flagged_pct)}%`, g.flagged_pct, true);
+    const row = document.createElement('tr');
+    [label(g), format(g.samples, 0), format(g.avg_signal_dbm), format(g.avg_latency_ms), format(g.avg_download_mbps), format(g.avg_loss_pct)].forEach(value => {
+      const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
+    });
+    const status = document.createElement('td'), pill = document.createElement('span');
+    pill.className = g.flagged_samples ? 'pill warn' : 'pill';
+    pill.textContent = `${g.flagged_samples} / ${g.samples}`; status.append(pill); row.append(status); element('results').append(row);
+  });
+  const worst = [...groups].sort((a, b) => b.flagged_pct - a.flagged_pct)[0];
+  element('insight').textContent = !worst ? 'No measurements for this frequency band.' :
+    worst.flagged_samples ? `${label(worst)} has the highest flagged share in this view: ${format(worst.flagged_pct)}% (${worst.flagged_samples} of ${worst.samples} samples). Review the measurements before drawing conclusions.` : 'No samples cross the demonstration thresholds in this view.';
+  const first = groups.map(g => g.first_sample).sort()[0];
+  const last = groups.map(g => g.last_sample).sort().at(-1);
+  element('date-range').textContent = first ? `Sample window (UTC): ${first} to ${last}` : 'No sample window available.';
+  element('dataset').textContent = report.label;
+}
+element('band').addEventListener('change', render);
+element('print').addEventListener('click', () => window.print());
+render();
+</script></body></html>

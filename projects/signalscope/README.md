@@ -6,6 +6,12 @@ SignalScope imports a set of connection measurements, validates the values, stor
 
 This is a new educational capstone-style project. The included dataset has **72 synthetic samples**, not real campus measurements. It is not a university-submitted final assignment.
 
+## Dashboard
+
+![SignalScope demo dashboard for the synthetic dataset](https://raw.githubusercontent.com/eirini-chrysovalanto-efthymiou/eirini-chrysovalanto-efthymiou/42eeb13863375d2cab0e55623f4899f3d2a2b996/assets/signalscope-dashboard.webp)
+
+[Dashboard file](preview.html) · [CSV validation and storage](signalscope/storage.py) · [SQL analysis](signalscope/analysis.sql) · [Tests](tests/test_pipeline.py)
+
 ## Run it
 
 Requires Python 3.10 or later. No pip packages, API keys or web server are needed.

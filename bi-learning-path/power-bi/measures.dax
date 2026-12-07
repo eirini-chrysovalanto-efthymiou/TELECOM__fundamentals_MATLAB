@@ -1,0 +1,20 @@
+// Add these as separate measures after importing the four model tables.
+// Set up relationships and mark DimDate as the date table first.
+
+Total Revenue = DIVIDE(SUM(FactSales[RevenueCents]), 100)
+
+Orders = DISTINCTCOUNT(FactSales[OrderID])
+
+Units Sold = SUM(FactSales[Quantity])
+
+Paying Customers = DISTINCTCOUNT(FactSales[CustomerID])
+
+Average Order Value = DIVIDE([Total Revenue], [Orders])
+
+Previous Month Revenue =
+    CALCULATE([Total Revenue], DATEADD(DimDate[Date], -1, MONTH))
+
+Revenue MoM % =
+    DIVIDE([Total Revenue] - [Previous Month Revenue], [Previous Month Revenue])
+
+Revenue YTD = TOTALYTD([Total Revenue], DimDate[Date])

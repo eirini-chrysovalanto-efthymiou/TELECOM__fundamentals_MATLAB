@@ -1,0 +1,32 @@
+name: C and BI foundations checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  c-examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compile C17 examples and run checks
+        working-directory: c-learning-path
+        run: python3 -m unittest discover -s tests -v
+  bi-data-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Run ETL and model integrity checks
+        working-directory: bi-learning-path
+        run: python3 -m unittest discover -s tests -v
+      - name: Build CSV model and SQLite reference KPIs
+        working-directory: bi-learning-path
+        run: python3 etl.py --output output/ci-model

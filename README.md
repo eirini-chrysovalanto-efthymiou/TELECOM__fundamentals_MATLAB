@@ -1,14 +1,20 @@
-# Telecommunications and numerical programming fundamentals
+# Scientific Programming & Data Analysis Practice
 
-My university learning portfolio for numerical programming and telecommunications at the Department of Physics, University of Ioannina. It contains GNU Octave exercises, mathematical notes and small signal simulations.
+University lab material and supplementary practice in scientific programming and data analysis. The original GNU Octave notes and telecommunications exercises are retained alongside new, organised learning units.
 
-## Start with the signal example
+## Learning paths and projects
 
-For a complete SQL practice unit, see **[SQL Fundamentals & Retail Analytics](sql-learning-path/README.md)**: ten chapters, a shared relational database, 50 executable statements, Greek guides and checked results for joins, subqueries, CTEs, windows and transactions.
-
-For a structured Python learning unit, see **[Python Fundamentals & Data Analysis](python-learning-path/README.md)**: ten chapters with runnable examples, Greek study notes, NumPy/Pandas exercises, visualisation and a complete synthetic retail-data case study.
+| Learning path | Scope | Validation |
+| --- | --- | --- |
+| [C Fundamentals](c-learning-path/README.md) | Eight examples: types, loops, functions, arrays, pointers, structs and files | GCC/Clang compilation, numerical checks and UndefinedBehaviorSanitizer |
+| [Python Fundamentals & Data Analysis](python-learning-path/README.md) | Ten units, NumPy, Pandas, charts and a retail-data case | Executed examples and numerical/data checks |
+| [SQL Fundamentals & Retail Analytics](sql-learning-path/README.md) | Ten units, joins, CTEs, windows and transactions | SQLite checks plus a separate [MySQL 8.4 comparison](sql-learning-path/mysql/README.md) |
+| [BI Foundations](bi-learning-path/README.md) | ETL, star schema, KPIs, Power Query, DAX and Tableau study material | Python/SQLite model checked; native Power BI/Tableau reports still require desktop validation |
+| [GNU Octave laboratory examples](#gnu-octave-signal-example) | Matrices, complex numbers, signals, noise and link budget | Numerical checks in GNU Octave |
 
 For a complete Python and SQL project, see **[SignalScope — Wi-Fi quality explorer](projects/signalscope/README.md)**. It turns a synthetic measurement CSV into a SQLite database and an interactive offline dashboard, with tests and an attributed open-source helper.
+
+## GNU Octave signal example
 
 From the repository folder in GNU Octave:
 

@@ -4,7 +4,7 @@
 
 SignalScope imports a set of connection measurements, validates the values, stores them in SQLite and produces an offline dashboard. It connects introductory telecommunications topics with Python programming, SQL aggregation and data presentation.
 
-This is a new educational capstone-style project. The included dataset has **72 synthetic samples**, not real campus measurements. It is not a university-submitted final assignment or part of the Sky application.
+This is a new educational capstone-style project. The included dataset has **72 synthetic samples**, not real campus measurements. It is not a university-submitted final assignment.
 
 ## Run it
 

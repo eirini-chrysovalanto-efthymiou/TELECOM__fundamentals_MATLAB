@@ -1,0 +1,30 @@
+{
+  "dataset": "Synthetic retail practice data",
+  "audit": {
+    "source_lines": 12,
+    "excluded_unpaid_lines": 2,
+    "fact_lines": 10,
+    "date_rows": 365
+  },
+  "kpis": {
+    "TotalRevenueEUR": 114.3,
+    "Orders": 9,
+    "Units": 34,
+    "PayingCustomers": 4,
+    "AverageOrderEUR": 12.7
+  },
+  "monthly_revenue": [
+    [
+      "2026-01",
+      21.0
+    ],
+    [
+      "2026-02",
+      46.5
+    ],
+    [
+      "2026-03",
+      46.8
+    ]
+  ]
+}

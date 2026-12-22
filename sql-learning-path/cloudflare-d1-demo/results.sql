@@ -1,4 +1,4 @@
--- Εκτελούνται μόνο από τον εκπαιδευτικό στο D1 Console.
+-- Ερωτήματα για εκτέλεση στο ιδιωτικό D1 Console του project.
 -- Συνολική βαθμολογία και χρόνος υποβολής ανά κωδικό.
 SELECT code, score, total, submitted_at
 FROM submissions

@@ -1,3 +1,7 @@
-SELECT code, score, total, submitted_at
-FROM submissions
-ORDER BY submitted_at;
+-- Προβολή συνολικής βαθμολογίας και ώρας υποβολής.
+SELECT code,        -- Κωδικός συμμετοχής.
+       score,       -- Αριθμός σωστών απαντήσεων.
+       total,       -- Αριθμός ερωτήσεων του κουίζ.
+       submitted_at -- Χρόνος καταχώρισης σε UTC.
+FROM submissions    -- Πίνακας από τον οποίο διαβάζονται οι εγγραφές.
+ORDER BY submitted_at; -- Ταξινόμηση από την παλαιότερη υποβολή.
